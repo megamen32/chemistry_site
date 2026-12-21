@@ -1,0 +1,30 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata: {name: chemistry-site, namespace: web88}
+spec:
+  secretName: chemistry-site-tls
+  dnsNames: [chemistry.bezrabotnyi.com]
+  issuerRef: {kind: ClusterIssuer, name: fleet-web}
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: chemistry-site
+  namespace: web88
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+spec:
+  ingressClassName: fleet-web
+  tls:
+    - secretName: chemistry-site-tls
+      hosts: [chemistry.bezrabotnyi.com]
+  rules:
+    - host: chemistry.bezrabotnyi.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: keda-add-ons-http-interceptor-proxy
+                port: {name: proxy}
