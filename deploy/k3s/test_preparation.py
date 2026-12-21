@@ -5,6 +5,10 @@ import yaml
 
 
 class PreparationTest(unittest.TestCase):
+    def test_nginx_preserves_utf8_charset(self):
+        config = (pathlib.Path(__file__).parent / "nginx.conf").read_text()
+        self.assertIn("charset utf-8;", config)
+
     def test_dormant_static_site(self):
         path = pathlib.Path(__file__).parent / "site.yaml"
         objects = {item["kind"]: item for item in yaml.safe_load_all(path.read_text())}
