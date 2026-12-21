@@ -5,6 +5,10 @@ import yaml
 
 
 class PreparationTest(unittest.TestCase):
+    def test_one_nginx_worker_fits_small_pod(self):
+        dockerfile = (pathlib.Path(__file__).parent / "Dockerfile").read_text()
+        self.assertIn("worker_processes  1;", dockerfile)
+
     def test_nginx_preserves_utf8_charset(self):
         config = (pathlib.Path(__file__).parent / "nginx.conf").read_text()
         self.assertIn("charset utf-8;", config)
