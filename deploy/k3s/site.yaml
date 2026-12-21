@@ -23,7 +23,7 @@ spec:
           securityContext:
             allowPrivilegeEscalation: false
             capabilities: {drop: [ALL]}
-          image: 192.168.2.75:5000/chemistry-site:1669663@sha256:5f33584a981ff57aa6c1819545e4be5f7599573343d3da5ed21261eeb64a1518
+          image: 192.168.2.75:5000/chemistry-site:96c2d7324068138d3d855a0857f2b91806c7cd0d@sha256:59364d5110529c1c9b11caeabfdc2a9381a78b679bb09a4a8d2c8fab6d77b335
           ports: [{containerPort: 8080}]
           readinessProbe:
             httpGet: {path: /, port: 8080}
