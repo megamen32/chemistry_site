@@ -13,6 +13,12 @@ spec:
     metadata:
       labels: {app: chemistry-site}
     spec:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - {key: kubernetes.io/hostname, operator: In, values: [server-44, roomhacker-server-88]}
       securityContext:
         runAsNonRoot: true
         runAsUser: 101
